@@ -174,15 +174,736 @@
   <section id="projects" class="section">
     <div class="container">
       <h2 class="section-title"><span class="section-number">04.</span> Projects</h2>
-      <div class="projects-placeholder">
-        <p class="placeholder-heading">Featured projects coming soon</p>
-        <ul>
-          <li>Sales analytics dashboards (Power BI &amp; Tableau)</li>
-          <li>Inventory &amp; supply chain KPI systems</li>
-          <li>Machine Learning &amp; Optimization for Biomass Supply Chain — MSc thesis</li>
-          <li>Alzheimer's Disease Prediction using CNN — BSc thesis</li>
+
+      <!-- Case Study 1: Inventory & Operations Dashboard -->
+      <article class="project-card">
+        <div class="project-header">
+          <div class="project-icon">📦</div>
+          <div class="project-header-text">
+            <h3 class="project-title">Enterprise Inventory &amp; Operations Dashboard</h3>
+            <p class="project-meta">
+              <span class="project-role">Business Data Analyst · Envo Drive System Inc.</span>
+              <span class="project-separator">·</span>
+              <span class="project-timeline">2023 – Present</span>
+            </p>
+            <div class="project-tags">
+              <span class="tag">SQL</span>
+              <span class="tag">Data Modeling</span>
+              <span class="tag">ERP-Integrated BI</span>
+              <span class="tag">KPI Design</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="project-blurb">
+          Built a <strong>5-tab enterprise dashboard</strong> giving leadership real-time visibility into inventory across a fragmented international supply chain — internal warehouses, multiple 3PL partners, overseas suppliers, and in-transit shipments. Wrote custom SQL joining 80+ ERP tables and designed industry-standard KPIs (DSI, Inventory Turnover, 3PL Fulfillment Rate, Shipment Lead Time).
+        </p>
+
+        <ul class="project-impact-compact">
+          <li><span class="impact-emoji">⚡</span> <strong>Weekly reporting: 12+ hrs → real-time</strong> — ~95% reduction</li>
+          <li><span class="impact-emoji">👁️</span> <strong>First-ever visibility</strong> into 3PL, overseas supplier, and in-transit inventory</li>
+          <li><span class="impact-emoji">📈</span> Enables <strong>vendor performance monitoring</strong> &amp; data-driven purchasing</li>
         </ul>
-      </div>
+
+        <button class="project-expand-btn" type="button" aria-expanded="false" aria-controls="details-inventory">
+          <span class="expand-label">Read more</span>
+          <span class="expand-icon" aria-hidden="true">▾</span>
+        </button>
+
+        <div class="project-details" id="details-inventory" hidden>
+          <div class="project-body">
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> The Problem</h4>
+              <p>
+                Leadership across sales, warehouse, and logistics teams lacked a unified view of inventory across a fragmented, international supply chain. There was <strong>no visibility whatsoever</strong> into inbound/outbound inventory movements across 3PL partners or into inventory held externally at the overseas supplier. Manual weekly reporting took <strong>12+ hours</strong> and produced reports already outdated by delivery.
+              </p>
+            </div>
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> What I Built</h4>
+              <ul class="project-list">
+                <li><strong>Inventory analytics</strong> — value &amp; quantity at category, sub-category, and item level</li>
+                <li><strong>Warehouse analytics</strong> — multi-warehouse visibility with item-level breakdowns</li>
+                <li><strong>Pending shipments tracking</strong> — open sales orders monitored to reduce fulfillment gaps</li>
+                <li><strong>Product-line dashboards</strong> — specialized views for high-priority SKUs</li>
+                <li><strong>3PL fulfillment KPIs</strong> — fulfillment rate and shipment lead time by warehouse</li>
+              </ul>
+            </div>
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> Technical Highlights — Data Modeling &amp; SQL</h4>
+              <p style="margin-bottom: 12px;">Wrote <strong>4 custom SQL query tables</strong> against the ERP schema, each solving a distinct inventory-analytics problem:</p>
+              <ul class="project-list">
+                <li><code>Inventory Stock Test Qry</code> — the foundational query I wrote in 2023 that started the system; established the join patterns for stock reconciliation</li>
+                <li><code>Inventory Count Value Warehouse Qry</code> — joins item, warehouse, and stock flow tables to compute inventory value and quantity per warehouse per category</li>
+                <li><code>Physical Stock In Hand Query</code> — reconciles theoretical stock from ERP with physical stock movements to surface discrepancies</li>
+                <li><code>Inventory - Time tracking</code> — foundation for both <strong>DSI</strong> and <strong>Inventory Turnover</strong> — computes time-in-stock metrics from stock in/out flows using time-window aggregations</li>
+              </ul>
+
+              <p style="margin: 20px 0 12px;"><strong>Data-modeling patterns:</strong></p>
+              <ul class="project-list">
+                <li><strong>Joined 80+ ERP tables</strong> — Sales Orders, Items, Warehouses, Stock In/Out Flow, FIFO Mapping, Shipment Orders, Transfer Orders, Purchase Orders — into a coherent inventory model</li>
+                <li><strong>FIFO reconciliation</strong> — used the FIFO Mapping Table to trace inventory value through purchase → stock → sale, essential for accurate value tracking</li>
+                <li><strong>Multi-source inventory unification</strong> — reconciled inbound/outbound flows across 3PL partners, overseas supplier-held inventory, and in-transit shipments into one coherent view</li>
+                <li><strong>Time-window aggregations</strong> — DSI and Turnover both rely on windowed calculations over stock-movement events</li>
+                <li>Designed 4 industry-standard KPIs:
+                  <ul class="project-sublist">
+                    <li>Days Sales of Inventory (DSI)</li>
+                    <li>Inventory Turnover</li>
+                    <li>3PL Fulfillment Rate</li>
+                    <li>Shipment Lead Time</li>
+                  </ul>
+                </li>
+                <li>Continuously evolved the system — from initial stock queries (2023) to a full multi-tab operations command center (2025–2026)</li>
+              </ul>
+            </div>
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> Full Impact</h4>
+              <ul class="project-impact-list">
+                <li>
+                  <span class="impact-metric">Vendor performance</span>
+                  <span class="impact-desc">Shipment lead time by warehouse identifies high vs underperforming 3PL partners — supports data-driven contractor decisions</span>
+                </li>
+                <li>
+                  <span class="impact-metric">DSI + Turnover</span>
+                  <span class="impact-desc">Enabled data-driven purchasing and stock optimization for the first time</span>
+                </li>
+                <li>
+                  <span class="impact-metric">Single source of truth</span>
+                  <span class="impact-desc">One aligned view across sales, warehouse, and logistics teams</span>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </article>
+
+      <!-- Case Study 2: Sales Analytics Dashboard -->
+      <article class="project-card">
+        <div class="project-header">
+          <div class="project-icon">📊</div>
+          <div class="project-header-text">
+            <h3 class="project-title">Enterprise Sales Analytics Dashboard</h3>
+            <p class="project-meta">
+              <span class="project-role">Business Data Analyst · Envo Drive System Inc.</span>
+              <span class="project-separator">·</span>
+              <span class="project-timeline">2025 – Present</span>
+            </p>
+            <div class="project-tags">
+              <span class="tag">SQL</span>
+              <span class="tag">Multi-Channel Analytics</span>
+              <span class="tag">CRM Integration</span>
+              <span class="tag">KPI Design</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="project-blurb">
+          Built a <strong>4-tab enterprise sales command center</strong> unifying revenue, pipeline, agent activity, and rating KPIs across all sales channels (B2C, B2B, big-box retail, D2C). Wrote the <code>channel revenue with targets</code> SQL powering YoY revenue analysis with dynamic 2026 targets, and integrated ERP + CRM + call/chat data into one source of truth.
+        </p>
+
+        <ul class="project-impact-compact">
+          <li><span class="impact-emoji">⚡</span> <strong>Weekly reporting: 1–2 business days → real-time</strong></li>
+          <li><span class="impact-emoji">👁️</span> <strong>First-ever visibility</strong> into multi-channel revenue, product, and sales-agent performance</li>
+          <li><span class="impact-emoji">📈</span> Enables <strong>data-driven planning</strong> with YoY revenue vs 2026 targets</li>
+        </ul>
+
+        <button class="project-expand-btn" type="button" aria-expanded="false" aria-controls="details-sales">
+          <span class="expand-label">Read more</span>
+          <span class="expand-icon" aria-hidden="true">▾</span>
+        </button>
+
+        <div class="project-details" id="details-sales" hidden>
+          <div class="project-body">
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> The Problem</h4>
+              <p>
+                Envo Drive sold across four distinct channels — B2C, B2B, big-box retail, and D2C — with data scattered across ERP, CRM, and call/chat platforms. Leadership had <strong>no unified visibility</strong> into channel-level revenue, product performance, dealer performance, or sales-agent activity. Weekly sales reporting required a team member to manually pull data from Excel, CRM, and multiple sources, reconcile it in a spreadsheet, and produce a slide — consuming <strong>1–2 full business days every week</strong> and often producing stale or unverified numbers.
+              </p>
+            </div>
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> What I Built</h4>
+              <ul class="project-list">
+                <li><strong>Main tab</strong> — 6 KPI widgets + 25+ chart views: multi-channel revenue streams, YoY vs targets, sales-team output per product, dealer performance, marketing ROAS, product availability, in-transit products, pending B2B shipments</li>
+                <li><strong>CRM tab</strong> — deals per salesperson, deal value by stage/type, dealer hunting pipeline, Win Rate by Deal Owner, D2C expected value</li>
+                <li><strong>KPI tab</strong> — rating comparisons and rating-per-initiative for cross-team performance benchmarking</li>
+                <li><strong>Calls tab</strong> — sales-agent activity: time on calls/chats, missed-call return rate, SOP compliance, agent-level productivity</li>
+              </ul>
+            </div>
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> Technical Highlights — Data Modeling &amp; SQL</h4>
+              <p style="margin-bottom: 12px;">Wrote <strong>custom SQL query tables</strong> powering the dashboard's flagship analytical views:</p>
+              <ul class="project-list">
+                <li><code>Channel Revenue with Target Qry</code> — core query powering multi-year revenue comparisons (2024 / 2025 / 2026) with a <strong>dynamically calculated 2026 target line (2025 actual × 1.3)</strong>. Handles multi-channel segmentation (B2C / B2B / Costco / D2C) inside a single query.</li>
+                <li><code>Retail Pipeline Per Deal Qry</code> — powers <strong>Win Rate by Deal Owner</strong> for the retail pipeline, joining CRM deals with owner attribution and stage-transition logic</li>
+              </ul>
+
+              <p style="margin: 20px 0 12px;"><strong>Data-modeling patterns:</strong></p>
+              <ul class="project-list">
+                <li><strong>Modeled 100+ ERP + CRM tables</strong> — navigated Zoho Inventory (Sales Orders, Items, Invoices, Sales Persons, Customers, Accounts) and Zoho CRM schemas, defining relationships and building analytical logic on top of existing structures</li>
+                <li><strong>Multi-channel revenue segmentation</strong> — classified transactions into B2C / B2B / Costco / D2C for parallel channel-level KPIs</li>
+                <li><strong>Year-over-year time-series alignment</strong> — 2024 / 2025 / 2026 data joined on synthetic month keys so YoY comparisons work cleanly across calendar boundaries</li>
+                <li><strong>Dynamic target calculation</strong> — 2026 target line is <em>computed</em> from 2025 actuals × 1.3, not hard-coded, so targets update automatically as prior-year data closes</li>
+                <li><strong>Cross-system integration</strong> — unified data across ERP, CRM, and communications (Voice / SalesIQ) into one single source of truth</li>
+                <li>Designed <strong>sales-agent performance metrics</strong> — first time the company could measure inside-sales activity objectively</li>
+              </ul>
+            </div>
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> Full Impact</h4>
+              <ul class="project-impact-list">
+                <li>
+                  <span class="impact-metric">Product performance</span>
+                  <span class="impact-desc">First-ever visibility into which SKUs are outperforming plan vs lagging</span>
+                </li>
+                <li>
+                  <span class="impact-metric">Dealer ranking</span>
+                  <span class="impact-desc">Objective performance ranking surfaces top and underperforming dealer/partner accounts</span>
+                </li>
+                <li>
+                  <span class="impact-metric">Agent transparency</span>
+                  <span class="impact-desc">Measures who's returning missed calls, following SOPs, and how time is spent across calls and chats</span>
+                </li>
+                <li>
+                  <span class="impact-metric">No more stale data</span>
+                  <span class="impact-desc">Dynamic dashboard eliminated copy-paste errors and unverified numbers in weekly reports</span>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </article>
+
+      <!-- Case Study 3: Marketing Performance Dashboard -->
+      <article class="project-card">
+        <div class="project-header">
+          <div class="project-icon">📣</div>
+          <div class="project-header-text">
+            <h3 class="project-title">Enterprise Marketing Performance Dashboard</h3>
+            <p class="project-meta">
+              <span class="project-role">Business Data Analyst · Envo Drive System Inc.</span>
+              <span class="project-separator">·</span>
+              <span class="project-timeline">2025 – Present</span>
+            </p>
+            <div class="project-tags">
+              <span class="tag">SQL</span>
+              <span class="tag">Multi-Source Integration</span>
+              <span class="tag">ROAS Analytics</span>
+              <span class="tag">Funnel Analysis</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="project-blurb">
+          Built a <strong>4-tab enterprise marketing dashboard</strong> unifying paid-ad spend, ROAS, sales funnel, and social media performance across two brands and multiple channels (Google Ads, Facebook Ads, LinkedIn, Instagram). Wrote the <code>Sales &amp; Ad Spend By Category</code> SQL joining ad-platform data with ERP sales — connecting every marketing dollar to its downstream product revenue.
+        </p>
+
+        <ul class="project-impact-compact">
+          <li><span class="impact-emoji">⚡</span> <strong>Eliminated weekly manual pulls</strong> across Google Ads, Facebook, Instagram, LinkedIn &amp; Analytics</li>
+          <li><span class="impact-emoji">👁️</span> <strong>First-ever brand-level performance separation</strong> across the company's multiple brands</li>
+          <li><span class="impact-emoji">📈</span> <strong>Data-driven budget reallocation</strong> — ROAS by channel guides where to spend more</li>
+        </ul>
+
+        <button class="project-expand-btn" type="button" aria-expanded="false" aria-controls="details-marketing">
+          <span class="expand-label">Read more</span>
+          <span class="expand-icon" aria-hidden="true">▾</span>
+        </button>
+
+        <div class="project-details" id="details-marketing" hidden>
+          <div class="project-body">
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> The Problem</h4>
+              <p>
+                The marketing team spent hours every week manually pulling KPIs from Google Analytics, Instagram, LinkedIn, Google Ads, and Facebook Ads to produce weekly reports for management and the CEO. Leadership had <strong>no unified view</strong> of how budget was distributed across channels, no way to compare channel-level ROAS, and no ability to see performance separately across the company's multiple brands. Budget decisions were made without clear data on which channels and brands were actually returning revenue.
+              </p>
+            </div>
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> What I Built</h4>
+              <ul class="project-list">
+                <li><strong>Advertisement tab</strong> — weekly ad spend &amp; revenue by channel, ROAS overlays, brand-specific breakdowns (ENVO vs ebike-bc), Marketing ROAS per Product (B2C), CRM Deals Weekly, and full Sales Funnel view</li>
+                <li><strong>Google vs Facebook tab</strong> — head-to-head channel comparison: clicks, monthly cost, top campaigns by cost, top ads by CTR, geographic performance</li>
+                <li><strong>Social Media – LinkedIn tab</strong> — LinkedIn Pages KPIs: impressions, engagement, follower growth</li>
+                <li><strong>Social Media – Instagram tab</strong> — Instagram Profile Insights: reach, engagement, content performance</li>
+              </ul>
+            </div>
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> Technical Highlights — Data Modeling &amp; SQL</h4>
+              <p style="margin-bottom: 12px;">Wrote <strong>3 custom SQL query tables</strong> that unify ad-spend and revenue into a single marketing analytics layer:</p>
+              <ul class="project-list">
+                <li><code>Sales &amp; Ad Spend By Category</code> — joins ad-spend data with ERP sales to calculate <strong>product-category-level ROAS</strong> — the core of channel and product profitability analysis</li>
+                <li><code>Google Facebook Spent Qry</code> — unifies Google Ads and Facebook Ads spend into a single normalized dataset, so cross-platform channel comparisons work on a like-for-like basis</li>
+                <li><code>Total Sales Invoice Items Qry</code> — aggregates invoice-item-level sales to the granularity needed for ROAS calculations (per product, per brand, per week)</li>
+              </ul>
+
+              <p style="margin: 20px 0 12px;"><strong>Data-modeling patterns:</strong></p>
+              <ul class="project-list">
+                <li><strong>Integrated 5+ external data sources</strong> — Google Ads, Facebook Ads, LinkedIn, Instagram, and Zoho CRM/Inventory — into one unified marketing analytics platform</li>
+                <li><strong>Cross-platform normalization</strong> — Google Ads and Facebook Ads use different schemas; the <code>Google Facebook Spent Qry</code> normalizes them for apples-to-apples comparison</li>
+                <li><strong>Multi-brand data modeling</strong> — separated envodrive vs ebike-bc performance while enabling combined roll-up views for leadership</li>
+                <li><strong>ROAS at 3 levels of granularity</strong> — by channel, by product, and by brand — same underlying data model, different aggregation views</li>
+                <li><strong>Full funnel continuity</strong> — connected top-of-funnel (ad clicks, CTR) to bottom-of-funnel (CRM deals, revenue) by joining ad-platform data to CRM lead attribution</li>
+              </ul>
+            </div>
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> Full Impact</h4>
+              <ul class="project-impact-list">
+                <li>
+                  <span class="impact-metric">Time recovery</span>
+                  <span class="impact-desc">Eliminated hours per week that marketing spent manually pulling KPIs from 5+ platforms for weekly CEO/management reports</span>
+                </li>
+                <li>
+                  <span class="impact-metric">Budget optimization</span>
+                  <span class="impact-desc">ROAS-by-channel insights enable live reallocation of ad spend toward higher-performing channels — directly supporting profitability</span>
+                </li>
+                <li>
+                  <span class="impact-metric">Brand attribution</span>
+                  <span class="impact-desc">Separated brand-level performance for the company's multiple brands — allows data-driven decisions on where to invest per brand</span>
+                </li>
+                <li>
+                  <span class="impact-metric">Product-level ROAS</span>
+                  <span class="impact-desc">Identifies which products deliver the best marketing return — informs both marketing focus and product prioritization</span>
+                </li>
+                <li>
+                  <span class="impact-metric">Funnel visibility</span>
+                  <span class="impact-desc">End-to-end view of ad spend → engagement → CRM leads → revenue — no more disconnected metrics</span>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </article>
+
+      <!-- Case Study 4: CEO Executive Dashboard (flagship) -->
+      <article class="project-card">
+        <div class="project-header">
+          <div class="project-icon">👑</div>
+          <div class="project-header-text">
+            <h3 class="project-title">CEO Executive Dashboard</h3>
+            <p class="project-meta">
+              <span class="project-role">Business Data Analyst · Envo Drive System Inc.</span>
+              <span class="project-separator">·</span>
+              <span class="project-timeline">2026 – Present</span>
+            </p>
+            <div class="project-tags">
+              <span class="tag">Executive Reporting</span>
+              <span class="tag">Demand Forecasting</span>
+              <span class="tag">Multi-Domain Integration</span>
+              <span class="tag">KPI Design</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="project-blurb">
+          Designed and built the <strong>CEO-level executive dashboard</strong> from the ground up — a 5-tab single pane of glass consolidating the highest-value KPIs from Sales, Inventory, Marketing, and Brand Awareness across five brands (Envo, eBike BC, Moonbike, Modular EV, Veemo). Integrates product profitability by channel, YoY revenue targets, DSI, <strong>regression-based 4/6/8-week inventory coverage forecasting</strong>, ROAS, and Google Search Console organic traffic.
+        </p>
+
+        <ul class="project-impact-compact">
+          <li><span class="impact-emoji">⚡</span> <strong>All strategic KPIs in one view</strong> — CEO gets real-time visibility without drilling into department dashboards</li>
+          <li><span class="impact-emoji">👁️</span> <strong>Profitability by channel &amp; product</strong> — data-driven prioritization of what to sell where</li>
+          <li><span class="impact-emoji">📈</span> <strong>Regression-based demand forecasting</strong> — prevents over/under-stock at the product level</li>
+        </ul>
+
+        <button class="project-expand-btn" type="button" aria-expanded="false" aria-controls="details-ceo">
+          <span class="expand-label">Read more</span>
+          <span class="expand-icon" aria-hidden="true">▾</span>
+        </button>
+
+        <div class="project-details" id="details-ceo" hidden>
+          <div class="project-body">
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> The Problem</h4>
+              <p>
+                Executive-level visibility previously required assembling summaries from multiple department dashboards, weekly slide decks, and emailed updates from department heads. There was <strong>no unified view of profitability by channel or product</strong>, no real-time strategic KPIs for the CEO, and forecasting/purchasing decisions were made without a systematic view of inventory coverage across the product portfolio. The CEO needed a single, always-current source for strategic decisions.
+              </p>
+            </div>
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> What I Built</h4>
+              <ul class="project-list">
+                <li><strong>Business Overview tab</strong> — 9 KPI widgets + Product Profitability by Channel (B2B / B2C / Costco), Monthly Revenue YoY by Channel, Sales Funnel views (revenue by pipeline/stage + expected trend), Costco Returns Overview</li>
+                <li><strong>Inventory tab</strong> — Inventory Value/Quantity by Category, Inventory Turnover, Days Sales of Inventory (DSI), and <strong>FY2026 Inventory Coverage forecasting at 4/6/8-week horizons</strong></li>
+                <li><strong>Brand Awareness tab</strong> — Google Search Console organic impressions monthly trend across all brand websites: Envo, eBike BC, Moonbike, Modular EV, Veemo</li>
+                <li><strong>Marketing tab</strong> — CEO-summary of ROAS by channel, revenue vs marketing spend, ROAS by product, weekly revenue per channel</li>
+                <li><strong>KPI tab</strong> — Cross-team KPI scoring for the previous month</li>
+              </ul>
+            </div>
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> Technical Highlights — Data Modeling &amp; SQL</h4>
+              <p style="margin-bottom: 12px;">Every KPI on the dashboard is powered by <strong>custom SQL query tables</strong> I wrote against the ERP and CRM schema. Each one solves a distinct data-modeling problem:</p>
+              <ul class="project-list">
+                <li><code>Inventory - Time tracking</code> — foundation query behind both <strong>Days Sales of Inventory (DSI)</strong> and <strong>Inventory Turnover</strong>. Computes time-in-stock metrics from stock in/out flows, using time-window aggregations to convert transaction-level movements into inventory velocity KPIs.</li>
+                <li><code>Stock Coverage - Multi Window</code> — the <strong>regression-based forecasting query</strong>. Projects 4/6/8-week inventory coverage per SKU from historical sales trends, enabling the CEO to see stock coverage at multiple forward horizons in one summary view.</li>
+                <li><code>Category Channel Net Profit Qry</code> — joins sales, cost, and category tables to calculate <strong>net profit (not just revenue) at Category × Channel granularity</strong> — the core query behind Product Profitability by Channel (B2C, B2B, Costco).</li>
+                <li><code>Pipeline Funnel Current Qry</code> — CRM pipeline analysis powering the Sales Funnel view (revenue by pipeline &amp; stage).</li>
+                <li><code>2026 Sales vs Plan - Pivot Ready</code> — plan-anchored <strong>cross-join preserving all 19 SKUs × 12 months</strong> even when actuals are zero. Enables clean plan-vs-actual comparisons without gaps caused by "no sales" months (a common analytics gotcha).</li>
+              </ul>
+
+              <p style="margin: 20px 0 12px;"><strong>Data-modeling patterns used across the dashboard:</strong></p>
+              <ul class="project-list">
+                <li><strong>Multi-table joins across ERP + CRM + Google Search Console</strong> — unified 4+ upstream data systems into consistent dimensional views</li>
+                <li><strong>Cross-join with zero preservation</strong> — plan-vs-actual grids remain complete even when a SKU had no sales in a given month</li>
+                <li><strong>Time-window aggregations</strong> — DSI, turnover, and forecasting all rely on windowed calculations over stock-movement events</li>
+                <li><strong>Row-level profit calculations</strong> — moved from revenue-only views to margin-aware analytics by joining cost data into sales fact tables</li>
+                <li><strong>Multi-brand data unification</strong> — integrated Google Search Console data across 5 brand websites (Envo, eBike BC, Moonbike, Modular EV, Veemo) into one organic traffic view</li>
+                <li><strong>Executive curation</strong> — selected ~35 views from a universe of hundreds of possible metrics to represent business health in a form the CEO can absorb quickly</li>
+                <li>Built as the <strong>capstone layer</strong> on top of the Inventory, Sales, and Marketing dashboards — one coherent analytics stack from operations to executive</li>
+              </ul>
+            </div>
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> Full Impact</h4>
+              <ul class="project-impact-list">
+                <li>
+                  <span class="impact-metric">Product prioritization</span>
+                  <span class="impact-desc">CEO can now see which products and channels are most profitable and reallocate focus accordingly</span>
+                </li>
+                <li>
+                  <span class="impact-metric">Stock optimization</span>
+                  <span class="impact-desc">DSI + Inventory Turnover + regression forecasts prevent over-stock and under-stock at the product level</span>
+                </li>
+                <li>
+                  <span class="impact-metric">Budget reallocation</span>
+                  <span class="impact-desc">Advertising, product, and channel investment decisions now reference dashboard data instead of intuition</span>
+                </li>
+                <li>
+                  <span class="impact-metric">Executive time savings</span>
+                  <span class="impact-desc">No more waiting for weekly slide decks or emailed department updates — real-time strategic visibility on demand</span>
+                </li>
+                <li>
+                  <span class="impact-metric">Cross-team alignment</span>
+                  <span class="impact-desc">Dashboards mirror the same numbers everyone else sees, eliminating discrepancies between department reports</span>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </article>
+
+      <!-- Case Study 5: AI Operations Assistant (WIP) -->
+      <article class="project-card">
+        <div class="project-header">
+          <div class="project-icon">🤖</div>
+          <div class="project-header-text">
+            <h3 class="project-title">
+              Envo AI Operations Assistant
+              <span class="project-status">Work in Progress</span>
+            </h3>
+            <p class="project-meta">
+              <span class="project-role">Business Data Analyst · Envo Drive System Inc.</span>
+              <span class="project-separator">·</span>
+              <span class="project-timeline">2026 – Present</span>
+            </p>
+            <div class="project-tags">
+              <span class="tag">Claude Code</span>
+              <span class="tag">MCP Protocol</span>
+              <span class="tag">AI Agent Design</span>
+              <span class="tag">Multi-System Integration</span>
+              <span class="tag">Prompt Engineering</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="project-blurb">
+          Building a company-wide <strong>AI operations assistant</strong> using <strong>Claude Code</strong> as the agent runtime and <strong>MCP (Model Context Protocol) servers</strong> to give the agent live, secure access to Envo's ERP, CRM, analytics, support, marketing, and file storage systems. Designed a <strong>skills-based agent architecture</strong> with domain-specific routing, a <strong>persistent file-based memory system</strong>, and a <strong>write-action safety layer</strong> that requires human approval before any customer-facing action.
+        </p>
+
+        <ul class="project-impact-compact">
+          <li><span class="impact-emoji">💬</span> <strong>Natural-language access</strong> across 7+ business SaaS platforms from one unified interface</li>
+          <li><span class="impact-emoji">🧠</span> <strong>Domain-aware routing</strong> — requests auto-route to the right skill (inventory / sales / support / marketing)</li>
+          <li><span class="impact-emoji">🔒</span> <strong>Safety-first design</strong> — reads unrestricted, writes always require explicit human approval</li>
+        </ul>
+
+        <button class="project-expand-btn" type="button" aria-expanded="false" aria-controls="details-aiagent">
+          <span class="expand-label">Read more</span>
+          <span class="expand-icon" aria-hidden="true">▾</span>
+        </button>
+
+        <div class="project-details" id="details-aiagent" hidden>
+          <div class="project-body">
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> The Problem</h4>
+              <p>
+                Cross-functional operational work at Envo requires constant context-switching between <strong>7+ SaaS platforms</strong> — Zoho Inventory for stock, Zoho CRM for deals, Zoho Desk for tickets, Zoho Analytics for KPIs, Klaviyo for campaigns, Google Drive for documents. Every question that touches multiple systems is an expensive tab-swap. Non-technical team members often can't self-serve on data that lives inside admin-heavy SaaS apps — they end up asking an analyst or waiting for a report.
+              </p>
+            </div>
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> What I'm Building</h4>
+              <ul class="project-list">
+                <li><strong>Agent runtime</strong> — Claude Code as the agent framework: structured tool use, native memory support, skills-based architecture, and safe-by-default write handling</li>
+                <li><strong>MCP server integrations</strong> (live):
+                  <ul class="project-sublist">
+                    <li>Zoho Inventory</li>
+                    <li>Zoho Analytics</li>
+                    <li>Zoho CRM</li>
+                    <li>Zoho Desk</li>
+                    <li>Zoho Workdrive</li>
+                    <li>Klaviyo</li>
+                    <li>Google Drive</li>
+                  </ul>
+                </li>
+                <li><strong>Custom domain skills</strong> — progressive-disclosure architecture where skills load only when relevant to the query, avoiding token bloat:
+                  <ul class="project-sublist">
+                    <li>envodrive-inventory</li>
+                    <li>envodrive-crm-sales</li>
+                    <li>envodrive-support</li>
+                    <li>envodrive-marketing</li>
+                  </ul>
+                </li>
+                <li><strong>Persistent memory system</strong> — file-based memory (user preferences, feedback, project context, reference links) stored as versioned markdown that survives across sessions</li>
+                <li><strong>Write-action safety layer</strong> — any create/update/delete/send action triggers explicit human confirmation showing exactly what will happen, to which record, and with what content, before execution</li>
+              </ul>
+            </div>
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> Technical Highlights</h4>
+              <ul class="project-list">
+                <li><strong>Model Context Protocol (MCP)</strong> — Anthropic's open protocol for connecting LLMs to external systems securely; each SaaS platform runs as an MCP server exposing structured, typed tools rather than raw API keys</li>
+                <li><strong>Agent skills architecture</strong> — progressive-disclosure design where the agent loads only the skills relevant to the current request, keeping context lean and responses fast</li>
+                <li><strong>Cross-domain routing</strong> — the agent inspects the request and picks the right skill (or combines multiple skills for cross-domain queries like "get this customer's open tickets AND their deals")</li>
+                <li><strong>Domain-tailored system prompts</strong> — company-specific CLAUDE.md configuration codifies safety rules, skill routing, and Envo-specific conventions</li>
+                <li><strong>Typed memory persistence</strong> — durable knowledge stored as versioned markdown with structured frontmatter (user / feedback / project / reference types) that the agent reads at session start and updates over time</li>
+                <li><strong>Confidence-based safety</strong> — read operations are frictionless (query anything), but write operations always surface a confirmation with target record + exact content before execution — no silent side effects</li>
+              </ul>
+            </div>
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> Targeted Impact</h4>
+              <ul class="project-impact-list">
+                <li>
+                  <span class="impact-metric">Unified access</span>
+                  <span class="impact-desc">One natural-language interface replaces cross-platform tab-switching for cross-functional queries</span>
+                </li>
+                <li>
+                  <span class="impact-metric">Self-service enablement</span>
+                  <span class="impact-desc">Non-technical team members can query complex ERP/CRM data conversationally — no SQL or admin UI knowledge required</span>
+                </li>
+                <li>
+                  <span class="impact-metric">Automation foundation</span>
+                  <span class="impact-desc">Skills-based architecture creates the base layer for future automations — scheduled reports, ticket triage, campaign QA</span>
+                </li>
+                <li>
+                  <span class="impact-metric">Continuous learning</span>
+                  <span class="impact-desc">Memory system means the agent gets smarter about Envo's operations with every conversation — corrections stick, preferences persist</span>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </article>
+
+      <!-- Case Study 6: MSc Thesis - Biomass Supply Chain -->
+      <article class="project-card">
+        <div class="project-header">
+          <div class="project-icon">🌲</div>
+          <div class="project-header-text">
+            <h3 class="project-title">ML-Driven Biomass Supply Chain Optimization Under Wildfire Uncertainty</h3>
+            <p class="project-meta">
+              <span class="project-role">MSc Thesis · University of British Columbia</span>
+              <span class="project-separator">·</span>
+              <span class="project-timeline">2023 – 2025</span>
+            </p>
+            <div class="project-tags">
+              <span class="tag">Machine Learning</span>
+              <span class="tag">MILP Optimization</span>
+              <span class="tag">Random Forest</span>
+              <span class="tag">XGBoost</span>
+              <span class="tag">Operations Research</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="project-blurb">
+          Three-phase framework integrating <strong>ML wildfire prediction</strong> with <strong>mathematical optimization</strong> to design a resilient forest-based biomass supply chain in British Columbia. Trained Random Forest, XGBoost, and ANN models on 53 years of climate data to forecast annual wildfire probability, then integrated those forecasts into a <strong>Mixed-Integer Linear Programming (MILP) model with 4.7 million decision variables</strong> to maximize the Net Present Value of bioenergy investments across the Williams Lake Timber Supply Area (4.93M hectares).
+        </p>
+
+        <ul class="project-impact-compact">
+          <li><span class="impact-emoji">📚</span> <strong>Published first-author paper</strong> in <em>Computers and Chemical Engineering</em> (Elsevier, 2025)</li>
+          <li><span class="impact-emoji">📈</span> <strong>$2M higher NPV, $5M less capital</strong> vs. deterministic baseline model</li>
+          <li><span class="impact-emoji">🌲</span> <strong>Novel research contribution</strong> — first integration of ML wildfire forecasts + MILP supply chain design in the peer-reviewed literature</li>
+        </ul>
+
+        <button class="project-expand-btn" type="button" aria-expanded="false" aria-controls="details-msc">
+          <span class="expand-label">Read more</span>
+          <span class="expand-icon" aria-hidden="true">▾</span>
+        </button>
+
+        <div class="project-details" id="details-msc" hidden>
+          <div class="project-body">
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> The Problem</h4>
+              <p>
+                British Columbia's wildfire seasons have become increasingly severe — the 2023 fires alone burned <strong>2.8 million hectares</strong>, roughly 10× the historical annual average of 284,000 hectares. This creates massive uncertainty for forest-based biomass supply chains that produce biofuels and bioenergy. Prior supply chain optimization studies relied on deterministic biomass estimates calibrated pre-2012 that ignored wildfire disturbances and post-2014 reductions in Annual Allowable Cut — resulting in overly optimistic supply forecasts and misallocated capital in bioenergy facilities.
+              </p>
+            </div>
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> What I Built</h4>
+              <p>A <strong>three-phase data-driven framework</strong> applied to the Williams Lake Timber Supply Area (4.93M hectares):</p>
+              <ul class="project-list">
+                <li><strong>Phase 1 — Wildfire Probability ML Model</strong> — trained Logistic Regression, Random Forest, XGBoost, and Artificial Neural Networks on 53 years of climate + wildfire data (1970–2023) to predict annual probability of significant wildfires (&gt;10,000 hectares)</li>
+                <li><strong>Phase 2 — Biomass Supply Forecasting</strong> — Random Forest regression integrating wildfire probability with Harvest Billing System (HBS), Vegetation Resource Inventory (VRI), and climate variables to forecast biomass availability through 2034</li>
+                <li><strong>Phase 3 — Supply Chain Optimization</strong> — Mixed-Integer Linear Programming model with 4.7M decision variables and 2M constraints to maximize NPV across 3 candidate facility sites, solved in AIMMS 4.32</li>
+              </ul>
+            </div>
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> Technical Highlights</h4>
+              <ul class="project-list">
+                <li><strong>Rigorous ML model selection</strong> — chose Random Forest (83% accuracy, 94% ROC-AUC) over ANN despite ANN's higher raw accuracy (100%) because ANN was overfitting the limited dataset. Prioritized generalization over apparent performance.</li>
+                <li><strong>SHAP (SHapley Additive exPlanations)</strong> for model interpretability — quantified how burned area drives biomass availability predictions</li>
+                <li><strong>Multi-source data integration</strong> — synchronized HBS harvest records, VRI forest inventory, and NRCan climate datasets by year with z-score normalization</li>
+                <li><strong>Optimization at scale</strong> — 4,734,483 decision variables (2,400 binary), 2,006,883 constraints, solved in 2.5 hours on standard hardware</li>
+                <li><strong>Rigorous baseline comparison</strong> — demonstrated that FPInnovations' pre-2012 estimates overestimated 2015–2028 biomass supply by up to 2× by not accounting for wildfires, mountain pine beetle impacts, or AAC reductions</li>
+              </ul>
+            </div>
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> Full Impact</h4>
+              <ul class="project-impact-list">
+                <li>
+                  <span class="impact-metric">Peer-reviewed publication</span>
+                  <span class="impact-desc">Razmi, S., Mirzaee, H., Kumar, G., &amp; Sowlati, T. (2025). <em>Applications of machine learning for decision support in biomass supply chains: A systematic review.</em> Computers and Chemical Engineering, 205, 109451</span>
+                </li>
+                <li>
+                  <span class="impact-metric">$56.76M NPV</span>
+                  <span class="impact-desc">vs. baseline $54.69M — ~$2M improvement by aligning facility investments with realistic, wildfire-adjusted biomass supply</span>
+                </li>
+                <li>
+                  <span class="impact-metric">$5M less capital</span>
+                  <span class="impact-desc">Data-driven design excluded an overbuilt CHP unit at Williams Lake — leaner infrastructure right-sized to actual residue availability</span>
+                </li>
+                <li>
+                  <span class="impact-metric">Novel methodology</span>
+                  <span class="impact-desc">First integration of ML-based wildfire forecasts into MILP supply chain design in the peer-reviewed literature</span>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </article>
+
+      <!-- Case Study 7: BSc Thesis - Alzheimer's CNN -->
+      <article class="project-card">
+        <div class="project-header">
+          <div class="project-icon">🧠</div>
+          <div class="project-header-text">
+            <h3 class="project-title">Alzheimer's Disease Prediction using CNN &amp; ResNet</h3>
+            <p class="project-meta">
+              <span class="project-role">BSc Thesis · Amirkabir University of Technology</span>
+              <span class="project-separator">·</span>
+              <span class="project-timeline">2019 – 2023</span>
+            </p>
+            <div class="project-tags">
+              <span class="tag">Deep Learning</span>
+              <span class="tag">CNN</span>
+              <span class="tag">ResNet</span>
+              <span class="tag">Medical Imaging</span>
+              <span class="tag">TensorFlow</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="project-blurb">
+          Applied <strong>deep learning to MRI brain imaging</strong> for early Alzheimer's disease detection. Implemented and compared CNN architectures (2-layer, 5-layer) and ResNet variants (9-layer, 64-layer deep) against dense baseline networks — addressing challenges of heterogeneous imaging conditions, limited training data, and overfitting. Best model (two-layer CNN) achieved <strong>98.67% test accuracy</strong> on Alzheimer's MRI classification.
+        </p>
+
+        <ul class="project-impact-compact">
+          <li><span class="impact-emoji">🎯</span> <strong>98.67% test accuracy</strong> with two-layer CNN on Alzheimer's MRI classification</li>
+          <li><span class="impact-emoji">🔬</span> <strong>Compared 4 architectures</strong> — CNN, ResNet, and dense baselines head-to-head</li>
+          <li><span class="impact-emoji">💡</span> <strong>Counterintuitive finding</strong> — shallow CNN outperformed deep ResNet, illustrating the importance of matching model complexity to dataset size</li>
+        </ul>
+
+        <div class="project-actions">
+          <button class="project-expand-btn" type="button" aria-expanded="false" aria-controls="details-bsc">
+            <span class="expand-label">Read more</span>
+            <span class="expand-icon" aria-hidden="true">▾</span>
+          </button>
+          <a href="https://github.com/ShayanRazmi/Alzheimer-s-Disease-Prediction-using-CNN-ResNet" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+            <span>View on GitHub</span>
+            <span class="link-icon" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="project-details" id="details-bsc" hidden>
+          <div class="project-body">
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> The Problem</h4>
+              <p>
+                Early detection of Alzheimer's disease is critical for treatment and quality of life, but manual analysis of MRI brain scans is time-consuming and requires specialist expertise. Automated deep learning classification offers a path to faster, more accessible screening — but the field faces persistent challenges: <strong>limited training datasets, heterogeneous imaging conditions</strong> across scanners and clinics, and severe overfitting risks in complex models.
+              </p>
+            </div>
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> What I Built</h4>
+              <p>A deep learning framework comparing multiple architectures for MRI-based Alzheimer's classification:</p>
+              <ul class="project-list">
+                <li><strong>Two-layer CNN</strong> — compact convolutional network</li>
+                <li><strong>Five-layer CNN</strong> — deeper convolutional network for hierarchical feature extraction</li>
+                <li><strong>9-layer ResNet</strong> — residual learning to enable training of deeper networks</li>
+                <li><strong>64-layer Deep ResNet</strong> — very deep residual network to test the depth-vs-accuracy trade-off</li>
+                <li><strong>Dense baselines</strong> — two-layer and five-layer fully-connected networks for reference comparison</li>
+              </ul>
+              <p style="margin-top: 12px;">Pipeline: <em>MRI preprocessing → data normalization → CNN feature extraction → residual learning → training &amp; validation → classification evaluation</em></p>
+            </div>
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> Technical Highlights</h4>
+              <ul class="project-list">
+                <li>Implemented in <strong>Python + TensorFlow + Keras</strong> with the standard scientific stack (NumPy, pandas, scikit-learn, Matplotlib)</li>
+                <li><strong>Architectural comparison at scale</strong> — six models trained and evaluated head-to-head, from shallow dense networks to 64-layer ResNet</li>
+                <li><strong>Investigated the depth-vs-accuracy trade-off</strong> — demonstrated that on this limited dataset, deeper models did NOT outperform shallow CNNs due to overfitting</li>
+                <li><strong>Applied medical imaging best practices</strong> — preprocessing, normalization, validation splits appropriate for small-dataset regimes</li>
+                <li><strong>Reproducible research workflow</strong> — modular Jupyter Notebook implementation, open-sourced on GitHub</li>
+              </ul>
+            </div>
+
+            <div class="project-block">
+              <h4 class="project-block-title"><span class="block-marker">▸</span> Full Impact</h4>
+              <ul class="project-impact-list">
+                <li>
+                  <span class="impact-metric">98.67% test accuracy</span>
+                  <span class="impact-desc">Two-layer CNN outperformed all other architectures — a strong result on a difficult medical imaging classification task</span>
+                </li>
+                <li>
+                  <span class="impact-metric">Baselines compared</span>
+                  <span class="impact-desc">Two-layer Dense: 44.53% · Five-layer Dense: 58.28% — showing the value of convolutional feature extraction over raw dense classification</span>
+                </li>
+                <li>
+                  <span class="impact-metric">Methodological insight</span>
+                  <span class="impact-desc">Demonstrated that architectural depth is not universally beneficial — a lesson I later applied in my MSc thesis when choosing Random Forest over ANN</span>
+                </li>
+                <li>
+                  <span class="impact-metric">Foundation for later work</span>
+                  <span class="impact-desc">Introduced me to deep learning + TensorFlow, forming the technical foundation for XGBoost, Random Forest, and neural network use in graduate research</span>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </article>
+
     </div>
   </section>
 
